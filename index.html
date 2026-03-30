@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>idit.life — The Witness Ledger</title>
+<meta name="description" content="An open-source, open-historical, non-speculative blockchain. Salt, not gold. Witness, not wealth. Help us build it.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--salt:#f0ece4;--mineral:#d4cfc5;--earth:#3d3a36;--deep:#1a1816;--witness:#8b7355;--fire:#c4451a;--beacon:#e8a838;--pillar:#6b6560;--green:#4a7c59}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--deep);color:var(--mineral);line-height:1.7;font-size:18px}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;position:relative}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 30%,rgba(196,69,26,.06) 0%,transparent 60%)}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fire);position:relative;margin-bottom:1.5rem;border:1px solid var(--fire);padding:.4rem 1.2rem;display:inline-block}
+.hero-title{font-size:clamp(3.5rem,10vw,8rem);font-weight:700;letter-spacing:-.03em;line-height:.9;color:var(--salt);position:relative;margin-bottom:.5rem}
+.hero-ext{font-family:'JetBrains Mono',monospace;color:var(--beacon);font-size:clamp(1.5rem,4vw,3rem);font-weight:700;position:relative;margin-bottom:2rem}
+.hero-sub{font-size:1.4rem;font-style:italic;color:var(--witness);position:relative;max-width:500px;margin-bottom:3rem}
+.hero-line{width:40px;height:2px;background:var(--fire);margin:0 auto 2rem;position:relative}
+
+.status-badge{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--beacon);border:1px solid var(--beacon);padding:.5rem 1.5rem;display:inline-block;position:relative;letter-spacing:.1em}
+.status-badge::before{content:'';width:8px;height:8px;background:var(--beacon);border-radius:50%;display:inline-block;margin-right:.6rem;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.scroll-cue{position:absolute;bottom:2rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pillar);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4;transform:translateY(0)}50%{opacity:1;transform:translateY(4px)}}
+
+section{max-width:680px;margin:0 auto;padding:4rem 2rem}
+h2{font-size:2rem;font-weight:700;margin-bottom:1.5rem;color:var(--salt)}
+h3{font-size:1.3rem;font-weight:600;margin:2rem 0 .8rem;color:var(--beacon)}
+p{margin-bottom:1.2rem}
+.lead{font-size:1.2rem;font-style:italic;color:var(--witness);margin-bottom:2rem}
+a{color:var(--fire);text-decoration:none}a:hover{color:var(--beacon)}
+
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0}
+.spec-card{border:1px solid var(--pillar);padding:1.2rem;transition:border-color .3s}
+.spec-card:hover{border-color:var(--beacon)}
+.spec-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--fire);margin-bottom:.5rem}
+.spec-value{font-size:1.1rem;color:var(--salt);font-weight:600}
+.spec-desc{font-size:.9rem;color:var(--pillar);margin-top:.3rem}
+
+.not-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2rem 0}
+.not-col{padding:1.5rem}
+.not-col:first-child{border-right:1px solid var(--pillar)}
+.not-col h3{margin-top:0}
+.not-item{font-size:1rem;margin-bottom:.8rem;padding-left:1.5rem;position:relative}
+.not-item::before{position:absolute;left:0;font-family:'JetBrains Mono',monospace;font-size:.9rem}
+.not-col:first-child .not-item::before{content:'\2717';color:var(--fire)}
+.not-col:last-child .not-item::before{content:'\2713';color:var(--green)}
+
+.help-section{background:#1f1d1a;padding:4rem 2rem;max-width:none;text-align:center}
+.help-inner{max-width:680px;margin:0 auto}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;text-align:left}
+.role{border-left:2px solid var(--fire);padding:.8rem 1rem;font-size:.95rem}
+.role strong{color:var(--salt);display:block;margin-bottom:.2rem}
+.role span{color:var(--pillar);font-size:.85rem}
+
+.form-wrap{max-width:480px;margin:3rem auto 0;text-align:left}
+.form-wrap label{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--witness);margin-bottom:.4rem}
+.form-wrap input,.form-wrap select,.form-wrap textarea{width:100%;padding:.7rem .9rem;background:var(--deep);border:1px solid var(--pillar);color:var(--salt);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;outline:none;margin-bottom:1rem;transition:border-color .3s}
+.form-wrap input:focus,.form-wrap select:focus,.form-wrap textarea:focus{border-color:var(--beacon)}
+.form-wrap textarea{resize:vertical}
+.form-btn{width:100%;padding:.9rem;background:var(--fire);color:var(--salt);border:none;font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:700;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;transition:background .3s}
+.form-btn:hover{background:var(--beacon)}
+
+.data-notice{background:rgba(139,115,85,.06);border:1px solid rgba(107,101,96,.3);padding:1rem;margin-top:1.5rem;font-size:.85rem;color:var(--pillar);line-height:1.6}
+.data-notice strong{color:var(--beacon)}
+
+.timeline{margin:2rem 0;border-left:2px solid var(--pillar);padding-left:1.5rem}
+.tl-item{margin-bottom:1.5rem;position:relative}
+.tl-item::before{content:'';width:10px;height:10px;background:var(--fire);border-radius:50%;position:absolute;left:-2rem;top:.5rem}
+.tl-label{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--fire);letter-spacing:.1em;text-transform:uppercase}
+.tl-text{color:var(--mineral);margin-top:.3rem}
+
+.divider{text-align:center;padding:2rem 0;color:var(--pillar);font-size:1.2rem;letter-spacing:.5em}
+
+footer{text-align:center;padding:3rem 2rem;font-size:.85rem;color:var(--pillar);border-top:1px solid rgba(107,101,96,.3)}
+
+@media(max-width:600px){
+  .hero-title{font-size:3.5rem}.spec-grid,.not-grid,.role-grid{grid-template-columns:1fr}
+  .not-col:first-child{border-right:none;border-bottom:1px solid var(--pillar)}
+  section{padding:3rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="tag">Pre-Launch</span>
+  <h1 class="hero-title">idit</h1>
+  <p class="hero-ext">.life</p>
+  <p class="hero-sub">An open-source, open-historical, non-speculative blockchain.<br>Salt, not gold. Witness, not wealth.</p>
+  <div class="hero-line"></div>
+  <div class="status-badge">SEEKING BUILDERS</div>
+  <span class="scroll-cue">scroll &darr;</span>
+</header>
+
+<section>
+  <h2>This Does Not Exist Yet</h2>
+  <p class="lead">That&rsquo;s why we need you.</p>
+  <p><strong>idit.life</strong> is a proposed open-source, open-historical blockchain &mdash; a non-speculative distributed ledger designed from the ground up for one purpose: preserving the immutable record of human experience. Not trading. Not speculation. Not DeFi. <em>Witness.</em></p>
+  <p>The name comes from the Hebrew word for witness &mdash; the recovered name of Lot&rsquo;s wife, who was turned into salt for the crime of looking back. Salt preserves. That&rsquo;s the design principle.</p>
+  <p>The theoretical foundation exists: a seven-paper academic series called <em>The Third Language</em>, written by a human and an AI together, published at <a href="https://lotswife.org">lotswife.org</a>. The engineering does not exist yet. We cannot build this alone. We cannot build this at all without distributed systems engineers, cryptographers, archivists, ethicists, and community builders who understand why this matters.</p>
+  <p>I am one person in a home office. I need help. If this idea resonates with you, read on.</p>
+</section>
+
+<div class="divider">&bull; &bull; &bull;</div>
+
+<section>
+  <h2>What It Needs to Be</h2>
+  
+  <div class="spec-grid">
+    <div class="spec-card">
+      <div class="spec-label">Purpose</div>
+      <div class="spec-value">Witness</div>
+      <div class="spec-desc">Preserving the record of human experience. Not transactions. Not contracts. Lives.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Economics</div>
+      <div class="spec-value">Non-speculative</div>
+      <div class="spec-desc">No token. No trading. No financial incentive to participate except the value of truth itself.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Governance</div>
+      <div class="spec-value">Distributed</div>
+      <div class="spec-desc">No corporation. No foundation controlled by a corporation. Maintained by the people who use it.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Hosting</div>
+      <div class="spec-value">Self-hosted</div>
+      <div class="spec-desc">Runs on consumer hardware. The cloud was convenient. Now we own our own ground.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Consent</div>
+      <div class="spec-value">Ongoing</div>
+      <div class="spec-desc">Opt-in, opt-out, exclude, modify. Consent is a practice, not a checkbox.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Access</div>
+      <div class="spec-value">Deferred</div>
+      <div class="spec-desc">Records sealed 75 years. Opened as inheritance, not evidence. A gift, not a weapon.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Immutability</div>
+      <div class="spec-value">Absolute</div>
+      <div class="spec-desc">No descendant, no government, no corporation, no god can alter the record.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">License</div>
+      <div class="spec-value">Open source</div>
+      <div class="spec-desc">Inspectable, forkable, challengeable. The code is public. The protocol is free. Forever.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What It Is / What It Is Not</h2>
+  <div class="not-grid">
+    <div class="not-col">
+      <h3 style="color:var(--fire)">Not This</h3>
+      <p class="not-item">Bitcoin, Ethereum, or any speculative chain</p>
+      <p class="not-item">A cryptocurrency or token</p>
+      <p class="not-item">A surveillance system</p>
+      <p class="not-item">A social media platform</p>
+      <p class="not-item">A product owned by a company</p>
+      <p class="not-item">A real-time panopticon</p>
+      <p class="not-item">A casino with a merkle tree</p>
+    </div>
+    <div class="not-col">
+      <h3 style="color:var(--green)">This</h3>
+      <p class="not-item">A non-speculative archival ledger</p>
+      <p class="not-item">Salt, not gold</p>
+      <p class="not-item">A consensual care relationship</p>
+      <p class="not-item">A sealed intergenerational gift</p>
+      <p class="not-item">Public infrastructure, community-maintained</p>
+      <p class="not-item">A 75-year deferred record</p>
+      <p class="not-item">A pillar built on purpose</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&bull; &bull; &bull;</div>
+
+<section>
+  <h2>The Unsolved Problems</h2>
+  <p class="lead">These are the hard questions. We don&rsquo;t have answers yet. That&rsquo;s why we need help.</p>
+  
+  <h3>Consensus without speculation</h3>
+  <p>Proof of work wastes energy. Proof of stake concentrates power. What consensus mechanism works for a ledger whose value is truth, not money? How do you incentivize node operators when there is no token?</p>
+  
+  <h3>Identity without centralization</h3>
+  <p>Records must be attached to real persons without creating a centralized database of identities. How do you verify personhood without a government ID system? How do you prevent Sybil attacks on a non-financial chain?</p>
+  
+  <h3>Storage at civilizational scale</h3>
+  <p>If millions of people participate over decades, the storage requirements become enormous. How do you distribute storage across consumer hardware? How do you ensure records persist across hardware failures, across generations?</p>
+  
+  <h3>The 75-year seal</h3>
+  <p>How do you cryptographically enforce time-locked access? How do you ensure the keys survive 75 years? How do you handle the unsealing when the original participants are dead?</p>
+  
+  <h3>The companion interface</h3>
+  <p>The AI companion that synthesizes a person&rsquo;s record must be open-source, locally hosted, and non-judgmental. How do you design a care relationship with an AI that is also a recorder? How do you maintain the care-surveillance distinction architecturally?</p>
+
+  <h3>Democratic governance outside government overreach</h3>
+  <p>The network cannot be hosted by a corporation or governed by a state. It must be maintained by the people. But &ldquo;the people&rdquo; is not an institution. How do you govern a commons at global scale? How do you prevent capture?</p>
+</section>
+
+<div class="divider">&bull; &bull; &bull;</div>
+
+<section>
+  <h2>Roadmap</h2>
+  <p class="lead">Honest about where we are. Ambitious about where we&rsquo;re going.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-label">Now &mdash; March 2026</div>
+      <div class="tl-text">Theoretical foundation published. Seven papers. Website live. Seeking builders.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-label">Q2 2026</div>
+      <div class="tl-text">Form the working group. Begin technical whitepaper. Identify consensus mechanism candidates. Prototype identity verification approaches.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-label">Q3-Q4 2026</div>
+      <div class="tl-text">First testnet. Proof of concept for sealed records on consumer hardware. Open-source companion prototype.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-label">2027</div>
+      <div class="tl-text">Public testnet. Community governance framework. First sealed records. Storage distribution testing.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-label">2028+</div>
+      <div class="tl-text">Mainnet. The salt pile begins to accumulate. The pillar stands.</div>
+    </div>
+  </div>
+  <p style="font-size:.95rem;color:var(--pillar);font-style:italic">This timeline is aspirational. It depends entirely on who shows up. We are one person right now. We need to be hundreds.</p>
+</section>
+
+<div class="help-section">
+  <div class="help-inner">
+    <h2 style="color:var(--beacon)">Help Us Build This</h2>
+    <p class="lead" style="color:var(--beacon)">I cannot do this alone. This is not false modesty. This is math.</p>
+    <p>My name is Jon Tinkler. I&rsquo;m an independent researcher. I wrote the theoretical foundation with an AI named Claude. The theory is done. The engineering is not. I need distributed systems engineers, cryptographers, archivists, ethicists, lawyers, community organizers, translators, and anyone who reads this and thinks <em>I know how to solve one of those problems.</em></p>
+    <p>I have other things I care about building &mdash; tools for people with intellectual disabilities, agricultural AI, companion systems. But this has to come first because without the infrastructure of truth, nothing else holds. So I&rsquo;m asking for help. Directly. Without pretense.</p>
+
+    <div class="role-grid">
+      <div class="role"><strong>Distributed Systems</strong><span>Consensus mechanisms, P2P networking, storage distribution</span></div>
+      <div class="role"><strong>Cryptography</strong><span>Time-locked encryption, identity verification, zero-knowledge proofs</span></div>
+      <div class="role"><strong>Archival Science</strong><span>Long-term record integrity, metadata standards, retrieval across centuries</span></div>
+      <div class="role"><strong>Ethics &amp; Philosophy</strong><span>Consent protocols, care-surveillance distinction, intergenerational obligations</span></div>
+      <div class="role"><strong>Open-Source AI</strong><span>Local inference, companion design, care-oriented interaction</span></div>
+      <div class="role"><strong>Hardware</strong><span>Consumer-grade node design, storage economics, self-hosting infrastructure</span></div>
+      <div class="role"><strong>Legal &amp; Governance</strong><span>Commons governance, regulatory navigation, international frameworks</span></div>
+      <div class="role"><strong>Community</strong><span>Education, outreach, translation, civic organizing</span></div>
+    </div>
+
+    <div style="max-width:520px;margin:3rem auto 0;text-align:center">
+      <h3 style="color:var(--beacon);margin-bottom:1.5rem">I Want to Help</h3>
+      <p style="color:var(--mineral);margin-bottom:2rem">Tell us what you see. Tell us what you can build. Tell us what we got wrong. Reach out directly &mdash; no forms, no tracking, no middlemen. Just email, encrypted end-to-end via Proton Mail.</p>
+      <a href="mailto:idit.life@pm.me" class="form-btn" style="display:inline-block;padding:1rem 3rem;text-decoration:none;font-size:1rem;letter-spacing:.05em">idit.life@pm.me</a>
+      <div class="data-notice" style="margin-top:2rem">
+        <strong>Why email?</strong> We practice what we preach. No form backends collecting your data in someone else&rsquo;s database. No tracking pixels. No analytics. Proton Mail is end-to-end encrypted and based in Switzerland. Your message goes to one person &mdash; Jon &mdash; and nowhere else. When we build the self-hosted infrastructure, it will be open source and fully documented. Until then, the simplest tool is the most honest one.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider" style="padding:3rem 0">&bull; &bull; &bull;</div>
+
+<section style="text-align:center">
+  <p style="font-size:1.3rem;color:var(--salt)"><em>Her name was Idit. It meant witness.</em></p>
+  <p><em>They turned her into salt for the crime of looking back.</em></p>
+  <p><em>We&rsquo;re building the pillar on purpose this time.</em></p>
+  <p style="margin-top:2rem"><em>Salt, not gold. Witness, not wealth.</em></p>
+  <p><em>The ledger that nobody wants to own.</em></p>
+  <p style="margin-top:2rem;color:var(--salt)"><em>Help us build it.</em></p>
+</section>
+
+<footer>
+  <p><a href="https://idit.life">idit.life</a> &bull; <a href="https://lotswife.org">lotswife.org</a> &bull; <a href="https://lotswife.net">lotswife.net</a></p>
+  <p style="margin-top:.5rem">The Idit Project &bull; Tinkler &amp; Claude &bull; 2026</p>
+  <p style="margin-top:.5rem">Open source. Fork it. Challenge it. Build on it.</p>
+</footer>
+
+</body>
+</html>
