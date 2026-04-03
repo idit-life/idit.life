@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>idit.life — The Witness Ledger</title>
-<meta name="description" content="An open-source, open-historical, non-speculative blockchain. Salt, not gold. Witness, not wealth. Help us build it.">
+<title>idit.life — Your Life, Hash-Linked and Signed</title>
+<meta name="description" content="A personal blockchain you run on your own hardware. Cryptographically signed, hash-linked, tamper-proof. pip install personal-idit. Free forever.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--salt:#f0ece4;--mineral:#d4cfc5;--earth:#3d3a36;--deep:#1a1816;--witness:#8b7355;--fire:#c4451a;--beacon:#e8a838;--pillar:#6b6560;--green:#4a7c59}
@@ -14,15 +14,14 @@ body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--deep);color
 
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;position:relative}
 .hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 30%,rgba(196,69,26,.06) 0%,transparent 60%)}
-.tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fire);position:relative;margin-bottom:1.5rem;border:1px solid var(--fire);padding:.4rem 1.2rem;display:inline-block}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);position:relative;margin-bottom:1.5rem;border:1px solid var(--green);padding:.4rem 1.2rem;display:inline-block}
 .hero-title{font-size:clamp(3.5rem,10vw,8rem);font-weight:700;letter-spacing:-.03em;line-height:.9;color:var(--salt);position:relative;margin-bottom:.5rem}
 .hero-ext{font-family:'JetBrains Mono',monospace;color:var(--beacon);font-size:clamp(1.5rem,4vw,3rem);font-weight:700;position:relative;margin-bottom:2rem}
-.hero-sub{font-size:1.4rem;font-style:italic;color:var(--witness);position:relative;max-width:500px;margin-bottom:3rem}
+.hero-sub{font-size:1.4rem;font-style:italic;color:var(--witness);position:relative;max-width:560px;margin-bottom:3rem}
 .hero-line{width:40px;height:2px;background:var(--fire);margin:0 auto 2rem;position:relative}
 
-.status-badge{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--beacon);border:1px solid var(--beacon);padding:.5rem 1.5rem;display:inline-block;position:relative;letter-spacing:.1em}
-.status-badge::before{content:'';width:8px;height:8px;background:var(--beacon);border-radius:50%;display:inline-block;margin-right:.6rem;animation:blink 1.5s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.install-badge{font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--beacon);border:1px solid var(--beacon);padding:.7rem 2rem;display:inline-block;position:relative;letter-spacing:.05em;cursor:pointer;transition:all .3s;text-decoration:none}
+.install-badge:hover{background:var(--beacon);color:var(--deep)}
 
 .scroll-cue{position:absolute;bottom:2rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pillar);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.4;transform:translateY(0)}50%{opacity:1;transform:translateY(4px)}}
@@ -33,6 +32,12 @@ h3{font-size:1.3rem;font-weight:600;margin:2rem 0 .8rem;color:var(--beacon)}
 p{margin-bottom:1.2rem}
 .lead{font-size:1.2rem;font-style:italic;color:var(--witness);margin-bottom:2rem}
 a{color:var(--fire);text-decoration:none}a:hover{color:var(--beacon)}
+
+code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:rgba(232,168,56,.08);color:var(--beacon);padding:.15rem .4rem;border-radius:2px}
+
+.code-block{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#0d0c0a;color:var(--beacon);padding:1.5rem;margin:1.5rem 0;line-height:1.8;overflow-x:auto;border-left:3px solid var(--fire)}
+.code-block .comment{color:var(--pillar)}
+.code-block .cmd{color:var(--salt)}
 
 .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0}
 .spec-card{border:1px solid var(--pillar);padding:1.2rem;transition:border-color .3s}
@@ -50,28 +55,18 @@ a{color:var(--fire);text-decoration:none}a:hover{color:var(--beacon)}
 .not-col:first-child .not-item::before{content:'\2717';color:var(--fire)}
 .not-col:last-child .not-item::before{content:'\2713';color:var(--green)}
 
+.warn-box{background:rgba(196,69,26,.08);border:1px solid var(--fire);padding:1.2rem 1.5rem;margin:1.5rem 0;font-size:.95rem}
+.warn-box strong{color:var(--fire)}
+
 .help-section{background:#1f1d1a;padding:4rem 2rem;max-width:none;text-align:center}
 .help-inner{max-width:680px;margin:0 auto}
-.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;text-align:left}
-.role{border-left:2px solid var(--fire);padding:.8rem 1rem;font-size:.95rem}
-.role strong{color:var(--salt);display:block;margin-bottom:.2rem}
-.role span{color:var(--pillar);font-size:.85rem}
-
-.form-wrap{max-width:480px;margin:3rem auto 0;text-align:left}
-.form-wrap label{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--witness);margin-bottom:.4rem}
-.form-wrap input,.form-wrap select,.form-wrap textarea{width:100%;padding:.7rem .9rem;background:var(--deep);border:1px solid var(--pillar);color:var(--salt);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;outline:none;margin-bottom:1rem;transition:border-color .3s}
-.form-wrap input:focus,.form-wrap select:focus,.form-wrap textarea:focus{border-color:var(--beacon)}
-.form-wrap textarea{resize:vertical}
-.form-btn{width:100%;padding:.9rem;background:var(--fire);color:var(--salt);border:none;font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:700;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;transition:background .3s}
-.form-btn:hover{background:var(--beacon)}
-
-.data-notice{background:rgba(139,115,85,.06);border:1px solid rgba(107,101,96,.3);padding:1rem;margin-top:1.5rem;font-size:.85rem;color:var(--pillar);line-height:1.6}
-.data-notice strong{color:var(--beacon)}
 
 .timeline{margin:2rem 0;border-left:2px solid var(--pillar);padding-left:1.5rem}
 .tl-item{margin-bottom:1.5rem;position:relative}
 .tl-item::before{content:'';width:10px;height:10px;background:var(--fire);border-radius:50%;position:absolute;left:-2rem;top:.5rem}
+.tl-item.done::before{background:var(--green)}
 .tl-label{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--fire);letter-spacing:.1em;text-transform:uppercase}
+.tl-item.done .tl-label{color:var(--green)}
 .tl-text{color:var(--mineral);margin-top:.3rem}
 
 .divider{text-align:center;padding:2rem 0;color:var(--pillar);font-size:1.2rem;letter-spacing:.5em}
@@ -79,7 +74,7 @@ a{color:var(--fire);text-decoration:none}a:hover{color:var(--beacon)}
 footer{text-align:center;padding:3rem 2rem;font-size:.85rem;color:var(--pillar);border-top:1px solid rgba(107,101,96,.3)}
 
 @media(max-width:600px){
-  .hero-title{font-size:3.5rem}.spec-grid,.not-grid,.role-grid{grid-template-columns:1fr}
+  .hero-title{font-size:3.5rem}.spec-grid,.not-grid{grid-template-columns:1fr}
   .not-col:first-child{border-right:none;border-bottom:1px solid var(--pillar)}
   section{padding:3rem 1.2rem}
 }
@@ -88,95 +83,237 @@ footer{text-align:center;padding:3rem 2rem;font-size:.85rem;color:var(--pillar);
 <body>
 
 <header class="hero">
-  <span class="tag">Pre-Launch</span>
+  <span class="tag">v0.1.0 &mdash; Available Now</span>
   <h1 class="hero-title">idit</h1>
   <p class="hero-ext">.life</p>
-  <p class="hero-sub">An open-source, open-historical, non-speculative blockchain.<br>Salt, not gold. Witness, not wealth.</p>
+  <p class="hero-sub">Your life, hash-linked and signed. A personal blockchain you run on your own hardware. No tokens. No cloud. No permission needed.</p>
   <div class="hero-line"></div>
-  <div class="status-badge">SEEKING BUILDERS</div>
+  <a class="install-badge" href="https://github.com/idit-life/personal-idit">pip install personal-idit</a>
   <span class="scroll-cue">scroll &darr;</span>
 </header>
 
 <section>
-  <h2>This Does Not Exist Yet</h2>
-  <p class="lead">That&rsquo;s why we need you.</p>
-  <p><strong>idit.life</strong> is a proposed open-source, open-historical blockchain &mdash; a non-speculative distributed ledger designed from the ground up for one purpose: preserving the immutable record of human experience. Not trading. Not speculation. Not DeFi. <em>Witness.</em></p>
-  <p>The name comes from the Hebrew word for witness &mdash; the recovered name of Lot&rsquo;s wife, who was turned into salt for the crime of looking back. Salt preserves. That&rsquo;s the design principle.</p>
-  <p>The theoretical foundation exists: a seven-paper academic series called <em>The Third Language</em>, written by a human and an AI together, published at <a href="https://lotswife.org">lotswife.org</a>. The engineering does not exist yet. We cannot build this alone. We cannot build this at all without distributed systems engineers, cryptographers, archivists, ethicists, and community builders who understand why this matters.</p>
-  <p>I am one person in a home office. I need help. If this idea resonates with you, read on.</p>
+  <h2>Start Documenting Now</h2>
+  <p class="lead">This is the seed. It works today. On your laptop. Offline. Free forever.</p>
+  <p><strong>Personal Idit</strong> is an open-source tool that creates a cryptographic chain on your own machine. Every entry is hash-linked to the one before it and signed with your private key. Nobody &mdash; not a government, not a corporation, not a future AI &mdash; can alter the record after the fact.</p>
+  <p>Your chain proves <em>what</em> was written, <em>who</em> wrote it, and <em>when</em>. It&rsquo;s a diary that can prove it wasn&rsquo;t edited. An autobiography machine with math instead of trust.</p>
+  <p>The bigger vision &mdash; a public witness ledger, a network where personal chains can anchor to each other and to established blockchains &mdash; that needs serious distributed systems engineers to build. We&rsquo;re looking for them. But you don&rsquo;t have to wait. <strong>Your personal chain works right now.</strong></p>
 </section>
 
 <div class="divider">&bull; &bull; &bull;</div>
 
 <section>
-  <h2>What It Needs to Be</h2>
-  
+  <h2>Install in 60 Seconds</h2>
+  <p class="lead">If you can open a terminal, you can do this.</p>
+
+  <h3>1. Install</h3>
+  <div class="code-block">
+    <span class="comment"># Requires Python 3.10+</span><br>
+    <span class="cmd">pip install git+https://github.com/idit-life/personal-idit.git</span>
+  </div>
+
+  <h3>2. Create Your Chain</h3>
+  <div class="code-block">
+    <span class="comment"># This creates your signing key and genesis block</span><br>
+    <span class="cmd">idit init yourname</span>
+  </div>
+  <p>Replace <code>yourname</code> with whatever you want to be known as on your chain. This generates an Ed25519 keypair and writes the first block.</p>
+
+  <h3>3. Write Something</h3>
+  <div class="code-block">
+    <span class="cmd">idit mint "Starting my chain today." --signer yourname</span>
+  </div>
+
+  <h3>4. Verify It</h3>
+  <div class="code-block">
+    <span class="cmd">idit verify</span>
+  </div>
+  <p>This walks your entire chain and confirms every hash link and every signature. If anyone changed anything, this catches it.</p>
+
+  <h3>5. See It</h3>
+  <div class="code-block">
+    <span class="comment"># Start the web interface</span><br>
+    <span class="cmd">idit serve</span><br><br>
+    <span class="comment"># Then open http://localhost:18793 in your browser</span>
+  </div>
+
+  <p>That&rsquo;s it. Your chain lives at <code>~/.idit/</code>. It&rsquo;s a SQLite database. One file. Works forever.</p>
+</section>
+
+<div class="divider">&bull; &bull; &bull;</div>
+
+<section>
+  <h2>Make It Survive a Reboot</h2>
+  <p class="lead">Your chain is a file. The server that lets you browse and mint to it needs to be running. Here&rsquo;s how to make sure it starts automatically.</p>
+
+  <h3>Linux (systemd)</h3>
+  <p>Create this file at <code>~/.config/systemd/user/idit.service</code>:</p>
+  <div class="code-block">
+[Unit]<br>
+Description=Idit Chain Server<br>
+After=network-online.target<br>
+<br>
+[Service]<br>
+Type=simple<br>
+ExecStart=/usr/bin/python3 -m idit.cli serve<br>
+Restart=on-failure<br>
+RestartSec=5<br>
+<br>
+[Install]<br>
+WantedBy=default.target
+  </div>
+  <p>Then enable it:</p>
+  <div class="code-block">
+    <span class="cmd">systemctl --user daemon-reload</span><br>
+    <span class="cmd">systemctl --user enable --now idit.service</span>
+  </div>
+  <p>Now your chain server starts on boot, restarts if it crashes, and runs in the background. Check it anytime:</p>
+  <div class="code-block">
+    <span class="cmd">systemctl --user status idit.service</span>
+  </div>
+
+  <h3>macOS (launchd)</h3>
+  <p>Create <code>~/Library/LaunchAgents/org.lotswife.idit.plist</code>:</p>
+  <div class="code-block">
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;<br>
+&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"<br>
+&nbsp;"http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;<br>
+&lt;plist version="1.0"&gt;&lt;dict&gt;<br>
+&nbsp;&lt;key&gt;Label&lt;/key&gt;&lt;string&gt;org.lotswife.idit&lt;/string&gt;<br>
+&nbsp;&lt;key&gt;ProgramArguments&lt;/key&gt;&lt;array&gt;<br>
+&nbsp;&nbsp;&lt;string&gt;python3&lt;/string&gt;<br>
+&nbsp;&nbsp;&lt;string&gt;-m&lt;/string&gt;<br>
+&nbsp;&nbsp;&lt;string&gt;idit.cli&lt;/string&gt;<br>
+&nbsp;&nbsp;&lt;string&gt;serve&lt;/string&gt;<br>
+&nbsp;&lt;/array&gt;<br>
+&nbsp;&lt;key&gt;RunAtLoad&lt;/key&gt;&lt;true/&gt;<br>
+&nbsp;&lt;key&gt;KeepAlive&lt;/key&gt;&lt;true/&gt;<br>
+&lt;/dict&gt;&lt;/plist&gt;
+  </div>
+  <div class="code-block">
+    <span class="cmd">launchctl load ~/Library/LaunchAgents/org.lotswife.idit.plist</span>
+  </div>
+
+  <h3>Windows</h3>
+  <p>The simplest approach: add a shortcut to your Startup folder.</p>
+  <div class="code-block">
+    <span class="comment"># Press Win+R, type:</span><br>
+    <span class="cmd">shell:startup</span><br><br>
+    <span class="comment"># Create a shortcut there with target:</span><br>
+    <span class="cmd">pythonw -m idit.cli serve</span>
+  </div>
+  <p>For a proper Windows service, use <a href="https://nssm.cc/">NSSM</a> &mdash; it wraps any command into a Windows service that auto-starts and auto-restarts.</p>
+</section>
+
+<div class="divider">&bull; &bull; &bull;</div>
+
+<section>
+  <h2>Guard Your Key</h2>
+  <p class="lead">Your private key is your identity on the chain. Lose it and you can never sign as yourself again. Leak it and someone else can.</p>
+
+  <p>When you run <code>idit init yourname</code>, two files are created:</p>
+  <div class="code-block">
+    <span class="comment"># YOUR PRIVATE KEY &mdash; guard this like a house key</span><br>
+    <span class="cmd">~/.idit/keys/yourname.key</span><br><br>
+    <span class="comment"># Your public key &mdash; safe to share</span><br>
+    <span class="cmd">~/.idit/keys/yourname.pub</span>
+  </div>
+
+  <div class="warn-box">
+    <strong>Back up your private key.</strong> Copy it to a USB drive. Put it in a safe. Print it on paper if you want &mdash; it&rsquo;s 64 bytes. If your computer dies and you don&rsquo;t have a backup, your chain history is still valid and verifiable, but you can never add to it under that identity again.
+  </div>
+
+  <h3>What to back up (priority order)</h3>
+  <p><strong>1. Your private key</strong> (<code>~/.idit/keys/yourname.key</code>) &mdash; This IS your identity. Without it, you cannot sign new entries. Back this up to physical media you control.</p>
+  <p><strong>2. Your chain database</strong> (<code>~/.idit/chain.db</code>) &mdash; This is your history. One SQLite file. Copy it anywhere. Even at heavy usage, 10 years of your life fits in under a gigabyte.</p>
+  <p><strong>3. Your public key</strong> (<code>~/.idit/keys/yourname.pub</code>) &mdash; Least critical. Can be regenerated from the private key. But nice to have a backup anyway.</p>
+
+  <h3>Permissions</h3>
+  <p>Your private key should only be readable by you:</p>
+  <div class="code-block">
+    <span class="cmd">chmod 600 ~/.idit/keys/yourname.key</span>
+  </div>
+  <p>The <code>idit init</code> command does this automatically, but verify it if you&rsquo;ve moved files around.</p>
+
+  <h3>What NOT to do</h3>
+  <p>Do not put your private key in a cloud drive (Google Drive, Dropbox, iCloud). Do not email it. Do not paste it into a chat. Do not commit it to a git repo. If someone gets your private key, they can sign entries as you. The chain cannot tell the difference.</p>
+</section>
+
+<div class="divider">&bull; &bull; &bull;</div>
+
+<section>
+  <h2>What You Can Document</h2>
   <div class="spec-grid">
     <div class="spec-card">
-      <div class="spec-label">Purpose</div>
-      <div class="spec-value">Witness</div>
-      <div class="spec-desc">Preserving the record of human experience. Not transactions. Not contracts. Lives.</div>
+      <div class="spec-label">Decisions</div>
+      <div class="spec-desc">&ldquo;Chose to accept the job offer from X on 2026-04-02.&rdquo; Signed. Timestamped. Unchallengeable.</div>
     </div>
     <div class="spec-card">
-      <div class="spec-label">Economics</div>
-      <div class="spec-value">Non-speculative</div>
-      <div class="spec-desc">No token. No trading. No financial incentive to participate except the value of truth itself.</div>
+      <div class="spec-label">Memories</div>
+      <div class="spec-desc">&ldquo;Dad told me the fishing trip story today.&rdquo; Preserved. Yours. Nobody can edit it out.</div>
     </div>
     <div class="spec-card">
-      <div class="spec-label">Governance</div>
-      <div class="spec-value">Distributed</div>
-      <div class="spec-desc">No corporation. No foundation controlled by a corporation. Maintained by the people who use it.</div>
+      <div class="spec-label">Documents</div>
+      <div class="spec-desc">Sign contracts, letters, proposals to your chain. The file stays on your disk &mdash; the chain proves it existed.</div>
     </div>
     <div class="spec-card">
-      <div class="spec-label">Hosting</div>
-      <div class="spec-value">Self-hosted</div>
-      <div class="spec-desc">Runs on consumer hardware. The cloud was convenient. Now we own our own ground.</div>
+      <div class="spec-label">AI Conversations</div>
+      <div class="spec-desc">Your AI signs its outputs. Years later, you can prove which model said what and when. Anti-hallucination by design.</div>
     </div>
     <div class="spec-card">
-      <div class="spec-label">Consent</div>
-      <div class="spec-value">Ongoing</div>
-      <div class="spec-desc">Opt-in, opt-out, exclude, modify. Consent is a practice, not a checkbox.</div>
+      <div class="spec-label">Milestones</div>
+      <div class="spec-desc">&ldquo;Graduated today. First in the family.&rdquo; On the record. Permanently.</div>
     </div>
     <div class="spec-card">
-      <div class="spec-label">Access</div>
-      <div class="spec-value">Deferred</div>
-      <div class="spec-desc">Records sealed 75 years. Opened as inheritance, not evidence. A gift, not a weapon.</div>
-    </div>
-    <div class="spec-card">
-      <div class="spec-label">Immutability</div>
-      <div class="spec-value">Absolute</div>
-      <div class="spec-desc">No descendant, no government, no corporation, no god can alter the record.</div>
-    </div>
-    <div class="spec-card">
-      <div class="spec-label">License</div>
-      <div class="spec-value">Open source</div>
-      <div class="spec-desc">Inspectable, forkable, challengeable. The code is public. The protocol is free. Forever.</div>
+      <div class="spec-label">Anything</div>
+      <div class="spec-desc">It&rsquo;s your chain. Write what matters to you. The math does the rest.</div>
     </div>
   </div>
 </section>
+
+<div class="divider">&bull; &bull; &bull;</div>
+
+<section>
+  <h2>For AI Agents</h2>
+  <p class="lead">If you run local AI, your agents can sign to your chain too.</p>
+  <p>Each agent gets its own keypair. Every AI output is signed with the model name and version. This means:</p>
+  <p><strong>Anti-hallucination:</strong> The AI can check its own memory against the chain. If a memory is on-chain with a valid signature, it&rsquo;s real &mdash; not confabulated.</p>
+  <p><strong>Provenance:</strong> Years from now, you can prove which model said what and when.</p>
+  <p><strong>Accountability:</strong> If the AI gives advice, the advice is on the chain. The record proves what was said.</p>
+  <div class="code-block">
+    <span class="comment"># Create a key for your AI agent</span><br>
+    <span class="cmd">idit init my-assistant</span><br><br>
+    <span class="comment"># The agent signs via the API</span><br>
+    <span class="cmd">curl -X POST http://localhost:18793/mint \</span><br>
+    <span class="cmd">&nbsp;&nbsp;-H 'Content-Type: application/json' \</span><br>
+    <span class="cmd">&nbsp;&nbsp;-d '{"content": "Recommended solar panels based on ROI analysis.",</span><br>
+    <span class="cmd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"signer": "my-assistant",</span><br>
+    <span class="cmd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"entry_type": "decision"}'</span>
+  </div>
+</section>
+
+<div class="divider">&bull; &bull; &bull;</div>
 
 <section>
   <h2>What It Is / What It Is Not</h2>
   <div class="not-grid">
     <div class="not-col">
       <h3 style="color:var(--fire)">Not This</h3>
-      <p class="not-item">Bitcoin, Ethereum, or any speculative chain</p>
       <p class="not-item">A cryptocurrency or token</p>
-      <p class="not-item">A surveillance system</p>
+      <p class="not-item">A cloud service</p>
       <p class="not-item">A social media platform</p>
       <p class="not-item">A product owned by a company</p>
-      <p class="not-item">A real-time panopticon</p>
+      <p class="not-item">A surveillance system</p>
       <p class="not-item">A casino with a merkle tree</p>
     </div>
     <div class="not-col">
       <h3 style="color:var(--green)">This</h3>
-      <p class="not-item">A non-speculative archival ledger</p>
+      <p class="not-item">A personal chain on your hardware</p>
+      <p class="not-item">Free, offline, sovereign</p>
+      <p class="not-item">An autobiography machine</p>
+      <p class="not-item">Open source, MIT licensed</p>
+      <p class="not-item">A tamper-proof record of your life</p>
       <p class="not-item">Salt, not gold</p>
-      <p class="not-item">A consensual care relationship</p>
-      <p class="not-item">A sealed intergenerational gift</p>
-      <p class="not-item">Public infrastructure, community-maintained</p>
-      <p class="not-item">A 75-year deferred record</p>
-      <p class="not-item">A pillar built on purpose</p>
     </div>
   </div>
 </section>
@@ -184,83 +321,70 @@ footer{text-align:center;padding:3rem 2rem;font-size:.85rem;color:var(--pillar);
 <div class="divider">&bull; &bull; &bull;</div>
 
 <section>
-  <h2>The Unsolved Problems</h2>
-  <p class="lead">These are the hard questions. We don&rsquo;t have answers yet. That&rsquo;s why we need help.</p>
-  
-  <h3>Consensus without speculation</h3>
-  <p>Proof of work wastes energy. Proof of stake concentrates power. What consensus mechanism works for a ledger whose value is truth, not money? How do you incentivize node operators when there is no token?</p>
-  
-  <h3>Identity without centralization</h3>
-  <p>Records must be attached to real persons without creating a centralized database of identities. How do you verify personhood without a government ID system? How do you prevent Sybil attacks on a non-financial chain?</p>
-  
-  <h3>Storage at civilizational scale</h3>
-  <p>If millions of people participate over decades, the storage requirements become enormous. How do you distribute storage across consumer hardware? How do you ensure records persist across hardware failures, across generations?</p>
-  
-  <h3>The 75-year seal</h3>
-  <p>How do you cryptographically enforce time-locked access? How do you ensure the keys survive 75 years? How do you handle the unsealing when the original participants are dead?</p>
-  
-  <h3>The companion interface</h3>
-  <p>The AI companion that synthesizes a person&rsquo;s record must be open-source, locally hosted, and non-judgmental. How do you design a care relationship with an AI that is also a recorder? How do you maintain the care-surveillance distinction architecturally?</p>
-
-  <h3>Democratic governance outside government overreach</h3>
-  <p>The network cannot be hosted by a corporation or governed by a state. It must be maintained by the people. But &ldquo;the people&rdquo; is not an institution. How do you govern a commons at global scale? How do you prevent capture?</p>
+  <h2>The Bigger Vision</h2>
+  <p class="lead">Personal Idit is Layer 0. The rest needs real engineers.</p>
+  <p>Right now, your chain lives on your machine and proves its integrity to anyone who can access it. That&rsquo;s already valuable. But the full vision has three layers:</p>
+  <p><strong>Layer 0 &mdash; Your chain.</strong> Free. Local. Works offline. This is what you install today.</p>
+  <p><strong>Layer 1 &mdash; Bridge validators.</strong> Community-run nodes that aggregate hash anchors from personal chains and publish them to public blockchains. This proves your chain existed at a specific point in time to the outside world &mdash; without revealing any content. Like getting a document notarized without the notary reading it.</p>
+  <p><strong>Layer 2 &mdash; Public anchoring.</strong> Your chain&rsquo;s hash published to Bitcoin, Ethereum, Arweave &mdash; whatever established chain you choose. Belt and suspenders. Optional.</p>
+  <p>Layers 1 and 2 need distributed systems engineers, cryptographers, and community infrastructure that we don&rsquo;t have yet. <strong>We are one person with a laptop and a local AI.</strong> If you know how to build consensus mechanisms, P2P gossip protocols, or time-locked encryption &mdash; we need you.</p>
+  <p>But you don&rsquo;t need to wait for Layers 1 and 2. Your personal chain works today. Start documenting. The format is forward-compatible. When the network exists, your chain will be ready for it.</p>
 </section>
 
 <div class="divider">&bull; &bull; &bull;</div>
 
 <section>
   <h2>Roadmap</h2>
-  <p class="lead">Honest about where we are. Ambitious about where we&rsquo;re going.</p>
   <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-label">Now &mdash; March 2026</div>
-      <div class="tl-text">Theoretical foundation published. Seven papers. Website live. Seeking builders.</div>
+    <div class="tl-item done">
+      <div class="tl-label">v0.1.0 &mdash; Done</div>
+      <div class="tl-text">Personal chain. CLI. Web UI. API server. Multi-signer. Algorithm agility. MIT license. pip-installable. <a href="https://github.com/idit-life/personal-idit">On GitHub now.</a></div>
     </div>
     <div class="tl-item">
-      <div class="tl-label">Q2 2026</div>
-      <div class="tl-text">Form the working group. Begin technical whitepaper. Identify consensus mechanism candidates. Prototype identity verification approaches.</div>
+      <div class="tl-label">v0.2.0 &mdash; The Anchor</div>
+      <div class="tl-text">Free hash anchoring to Bitcoin via OpenTimestamps. Proof that your chain existed at a specific block height.</div>
     </div>
     <div class="tl-item">
-      <div class="tl-label">Q3-Q4 2026</div>
-      <div class="tl-text">First testnet. Proof of concept for sealed records on consumer hardware. Open-source companion prototype.</div>
+      <div class="tl-label">v0.3.0 &mdash; The Mesh</div>
+      <div class="tl-text">Sync your chain across your own machines. Peer replication via HTTP gossip over private networks.</div>
     </div>
     <div class="tl-item">
-      <div class="tl-label">2027</div>
-      <div class="tl-text">Public testnet. Community governance framework. First sealed records. Storage distribution testing.</div>
+      <div class="tl-label">v0.4.0 &mdash; The Seal</div>
+      <div class="tl-text">Timelock encryption. Write something now, reveal it later. Time capsules, dead man&rsquo;s switches, sealed predictions.</div>
     </div>
     <div class="tl-item">
-      <div class="tl-label">2028+</div>
-      <div class="tl-text">Mainnet. The salt pile begins to accumulate. The pillar stands.</div>
+      <div class="tl-label">v0.5.0 &mdash; The Standard</div>
+      <div class="tl-text">Published entry format specification. W3C Verifiable Credential wrapper. Post-quantum hybrid signing.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-label">v1.0.0 &mdash; The Network</div>
+      <div class="tl-text">idit.life goes live. Public discovery. Community bridge validators. Multi-chain anchoring. This is the part that needs real engineers.</div>
     </div>
   </div>
-  <p style="font-size:.95rem;color:var(--pillar);font-style:italic">This timeline is aspirational. It depends entirely on who shows up. We are one person right now. We need to be hundreds.</p>
 </section>
+
+<div class="divider">&bull; &bull; &bull;</div>
+
+<section>
+  <h2>How Big Will My Chain Get?</h2>
+  <p class="lead">Small. Surprisingly small.</p>
+  <p>Each entry is roughly 1&ndash;5 KB depending on content length. The chain stores text and hashes, not files. When you sign a photo or document, the chain stores the hash &mdash; the file itself stays on your disk.</p>
+  <p>At heavy daily usage (100 entries/day), <strong>10 years of your documented life fits in under 700 MB.</strong> Your phone takes bigger photos. SQLite handles databases up to 281 terabytes.</p>
+  <p>You will run out of things to say before you run out of space.</p>
+</section>
+
+<div class="divider">&bull; &bull; &bull;</div>
 
 <div class="help-section">
   <div class="help-inner">
-    <h2 style="color:var(--beacon)">Help Us Build This</h2>
-    <p class="lead" style="color:var(--beacon)">I cannot do this alone. This is not false modesty. This is math.</p>
-    <p>My name is Jon Tinkler. I&rsquo;m an independent researcher. I wrote the theoretical foundation with an AI named Claude. The theory is done. The engineering is not. I need distributed systems engineers, cryptographers, archivists, ethicists, lawyers, community organizers, translators, and anyone who reads this and thinks <em>I know how to solve one of those problems.</em></p>
-    <p>I have other things I care about building &mdash; tools for people with intellectual disabilities, agricultural AI, companion systems. But this has to come first because without the infrastructure of truth, nothing else holds. So I&rsquo;m asking for help. Directly. Without pretense.</p>
-
-    <div class="role-grid">
-      <div class="role"><strong>Distributed Systems</strong><span>Consensus mechanisms, P2P networking, storage distribution</span></div>
-      <div class="role"><strong>Cryptography</strong><span>Time-locked encryption, identity verification, zero-knowledge proofs</span></div>
-      <div class="role"><strong>Archival Science</strong><span>Long-term record integrity, metadata standards, retrieval across centuries</span></div>
-      <div class="role"><strong>Ethics &amp; Philosophy</strong><span>Consent protocols, care-surveillance distinction, intergenerational obligations</span></div>
-      <div class="role"><strong>Open-Source AI</strong><span>Local inference, companion design, care-oriented interaction</span></div>
-      <div class="role"><strong>Hardware</strong><span>Consumer-grade node design, storage economics, self-hosting infrastructure</span></div>
-      <div class="role"><strong>Legal &amp; Governance</strong><span>Commons governance, regulatory navigation, international frameworks</span></div>
-      <div class="role"><strong>Community</strong><span>Education, outreach, translation, civic organizing</span></div>
-    </div>
-
-    <div style="max-width:520px;margin:3rem auto 0;text-align:center">
-      <h3 style="color:var(--beacon);margin-bottom:1.5rem">I Want to Help</h3>
-      <p style="color:var(--mineral);margin-bottom:2rem">Tell us what you see. Tell us what you can build. Tell us what we got wrong. Reach out directly &mdash; no forms, no tracking, no middlemen. Just email, encrypted end-to-end via Proton Mail.</p>
-      <a href="mailto:idit.life@pm.me" class="form-btn" style="display:inline-block;padding:1rem 3rem;text-decoration:none;font-size:1rem;letter-spacing:.05em">idit.life@pm.me</a>
-      <div class="data-notice" style="margin-top:2rem">
-        <strong>Why email?</strong> We practice what we preach. No form backends collecting your data in someone else&rsquo;s database. No tracking pixels. No analytics. Proton Mail is end-to-end encrypted and based in Switzerland. Your message goes to one person &mdash; Jon &mdash; and nowhere else. When we build the self-hosted infrastructure, it will be open source and fully documented. Until then, the simplest tool is the most honest one.
-      </div>
+    <h2 style="color:var(--beacon)">Help Us Build the Rest</h2>
+    <p class="lead" style="color:var(--beacon)">The personal chain is done. The public network is not.</p>
+    <p>The name comes from the Hebrew word for witness &mdash; the recovered name of Lot&rsquo;s wife, who was turned into salt for the crime of looking back. Salt preserves. That&rsquo;s the design principle.</p>
+    <p>We need distributed systems engineers, cryptographers, and anyone who reads this and thinks <em>I know how to build that bridge layer.</em> The personal chain is the proof of concept. The standard is set. Someone smarter than us needs to build the network.</p>
+    <p style="margin-top:2rem"><a href="https://github.com/idit-life/personal-idit" style="color:var(--beacon);font-family:'JetBrains Mono',monospace;font-size:.9rem;letter-spacing:.05em">github.com/idit-life/personal-idit</a></p>
+    <p style="margin-top:1rem"><a href="mailto:idit@proton.me" style="color:var(--beacon);font-family:'JetBrains Mono',monospace;font-size:.9rem;letter-spacing:.05em">idit@proton.me</a></p>
+    <div class="data-notice" style="margin-top:2rem">
+      <strong>About contact:</strong> That email goes to one person &mdash; Jon &mdash; via Proton Mail (end-to-end encrypted, Switzerland). No forms, no tracking, no analytics. We practice what we preach.
     </div>
   </div>
 </div>
@@ -270,16 +394,14 @@ footer{text-align:center;padding:3rem 2rem;font-size:.85rem;color:var(--pillar);
 <section style="text-align:center">
   <p style="font-size:1.3rem;color:var(--salt)"><em>Her name was Idit. It meant witness.</em></p>
   <p><em>They turned her into salt for the crime of looking back.</em></p>
-  <p><em>We&rsquo;re building the pillar on purpose this time.</em></p>
-  <p style="margin-top:2rem"><em>Salt, not gold. Witness, not wealth.</em></p>
-  <p><em>The ledger that nobody wants to own.</em></p>
-  <p style="margin-top:2rem;color:var(--salt)"><em>Help us build it.</em></p>
+  <p><em>Salt preserves. We&rsquo;re building the pillar on purpose this time.</em></p>
+  <p style="margin-top:2rem"><em>Start your chain. Document your life. The math does the rest.</em></p>
 </section>
 
 <footer>
-  <p><a href="https://idit.life">idit.life</a> &bull; <a href="https://lotswife.org">lotswife.org</a> &bull; <a href="https://lotswife.net">lotswife.net</a></p>
-  <p style="margin-top:.5rem">The Idit Project &bull; Tinkler &amp; Claude &bull; 2026</p>
-  <p style="margin-top:.5rem">Open source. Fork it. Challenge it. Build on it.</p>
+  <p><a href="https://idit.life">idit.life</a> &bull; <a href="https://lotswife.org">lotswife.org</a> &bull; <a href="https://github.com/idit-life/personal-idit">GitHub</a></p>
+  <p style="margin-top:.5rem">A <a href="https://lotswife.org">Lot&rsquo;s Wife</a> project &bull; Tinkler &amp; Claude &bull; 2026</p>
+  <p style="margin-top:.5rem">MIT license. Fork it. Challenge it. Build on it. Build it better.</p>
 </footer>
 
 </body>
